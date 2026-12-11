@@ -163,6 +163,20 @@ h3 { font-size: clamp(1.24rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacin
 .text-link { display: inline-block; margin-top: 13px; font-weight: 700; color: var(--accent); }
 
 .projects { margin-top: clamp(30px, 4.5vw, 58px); }
+.redloom-showcase { scroll-margin-top: 24px; }
+.redloom-showcase .section-heading { align-items: center; margin-bottom: 10px; }
+.redloom-showcase h3 { margin-top: 4px; font-size: clamp(1.8rem, 4vw, 3rem); }
+.redloom-showcase > p, .project-intro > p:last-child { max-width: 66ch; color: var(--text); }
+.screenshot-grid { margin-top: 20px; }
+.screenshot-grid figure { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+.screenshot-grid img { width: 100%; height: auto; }
+.screenshot-grid figcaption { padding: 8px 13px; color: var(--muted); font: .74rem/1.45 var(--mono); }
+.screenshot-grid a { display: block; }
+.screenshot-grid a:focus-visible { outline-offset: -3px; }
+.project-intro { padding-block: clamp(38px, 7vw, 86px) clamp(30px, 4vw, 52px); }
+.project-details { margin-top: 22px; }
+.project-details > div { border-top: 1px solid var(--line); padding-block: 14px; }
+.project-details dd { margin-top: 4px; }
 .project-grid { margin-top: 14px; gap: 0 clamp(16px, 2.4vw, 28px); }
 .project-grid article { border-top: 1px solid var(--line); padding-block: 15px; }
 .project-grid h4 { font-size: 1.08rem; }
