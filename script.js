@@ -1,284 +1,162 @@
-// ==========================================
-// 1. TEXT DE-HASH ANIMATION UTILITY
-// ==========================================
-const CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?/0123456789ABCDEF';
+const sections = new Map([
+    ['about', 'about'],
+    ['certs', 'certs'],
+    ['portfolio', 'portfolio'],
+    ['contact', 'socials'],
+    ['socials', 'socials'],
+]);
 
-function dehashTextNode(node) {
-    if (!node.originalText) {
-        node.originalText = node.nodeValue;
-    }
+const navLinks = document.querySelectorAll('nav a');
+const terminal = document.getElementById('terminal');
+const form = document.getElementById('cli-form');
+const input = document.getElementById('cli-input');
+const output = document.getElementById('cli-output');
+const intro = document.getElementById('terminal-intro');
+const introCommand = document.getElementById('typed-cmd');
+const sudoLine = document.getElementById('sudo-line');
+const introPassword = document.getElementById('typed-pass');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let introTimer;
 
-    const originalText = node.originalText;
-    let iterations = 0;
+document.getElementById('boot-logo').append(document.querySelector('.ascii-logo').cloneNode(true));
 
-    clearInterval(node.dehashInterval);
+function playIntro() {
+    if (intro.open) return;
 
-    node.dehashInterval = setInterval(() => {
-        node.nodeValue = originalText
-            .split('')
-            .map((char, index) => {
-                if (char === ' ' || char === '\n' || char === '\t') return char;
-                if (index < iterations) return originalText[index];
-                return CHARS[Math.floor(Math.random() * CHARS.length)];
-            })
-            .join('');
+    const command = 'sudo ./portfolio.sh';
+    const password = '*'.repeat(11);
+    const start = performance.now();
+    const passwordStart = command.length * 42 + 130;
+    const end = passwordStart + password.length * 55 + 330;
 
-        if (iterations >= originalText.length) {
-            clearInterval(node.dehashInterval);
+    introCommand.textContent = reducedMotion.matches ? command : '';
+    introPassword.textContent = reducedMotion.matches ? password : '';
+    sudoLine.hidden = !reducedMotion.matches;
+    intro.showModal();
+    if (reducedMotion.matches) return;
+
+    introTimer = window.setInterval(() => {
+        const elapsed = performance.now() - start;
+        introCommand.textContent = command.slice(0, Math.floor(elapsed / 42));
+        if (elapsed >= passwordStart) {
+            sudoLine.hidden = false;
+            introPassword.textContent = password.slice(0, Math.floor((elapsed - passwordStart) / 55));
         }
-
-        iterations += 1 / 2;
-    }, 15);
+        if (elapsed >= end) intro.close();
+    }, 30);
 }
 
-function dehashElement(element) {
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while ((node = walker.nextNode())) {
-        if (node.nodeValue.trim().length > 0) {
-            dehashTextNode(node);
-        }
-    }
-}
+intro.addEventListener('close', () => window.clearInterval(introTimer));
+if (!location.hash && !reducedMotion.matches) playIntro();
 
-
-// ==========================================
-// UPDATED SECTION SWITCHING & NAVIGATION
-// ==========================================
-function switchSection(targetId) {
-    if (!targetId || targetId === '#') targetId = 'about';
-
-    let cleanId = targetId.replace('#', '').trim();
-
-    // Alias mapping: matches 'socials' <-> 'contact' automatically
-    let targetSection = document.getElementById(cleanId);
-    if (!targetSection && cleanId === 'socials') {
-        targetSection = document.getElementById('contact');
-        if (targetSection) cleanId = 'contact';
-    }
-    if (!targetSection && cleanId === 'contact') {
-        targetSection = document.getElementById('socials');
-        if (targetSection) cleanId = 'socials';
+function animateOnEntry() {
+    if (!('IntersectionObserver' in window)) return;
+    if (reducedMotion.matches) {
+        reducedMotion.addEventListener('change', animateOnEntry, { once: true });
+        return;
     }
 
-    if (!targetSection) return false;
-
-    // 1. Hide all sections
-    document.querySelectorAll('.card-section').forEach(card => {
-        card.classList.remove('active-card');
-    });
-
-    // 2. Update active nav links (checks data-target, data-tab, and href)
-    document.querySelectorAll('.nav-link, nav a').forEach(link => {
-        link.classList.remove('active');
-        const rawTarget = link.getAttribute('data-target') || link.getAttribute('data-tab') || link.getAttribute('href') || '';
-        const linkClean = rawTarget.replace('#', '').trim();
-
-        if (linkClean === cleanId || (cleanId === 'contact' && linkClean === 'socials') || (cleanId === 'socials' && linkClean === 'contact')) {
-            link.classList.add('active');
-        }
-    });
-
-    // 3. Show target section
-    targetSection.classList.add('active-card');
-
-    // 4. Trigger de-hash animation
-    targetSection.querySelectorAll('h1, h2, p, li').forEach(el => dehashElement(el));
-
-    return true;
-}
-
-
-// ==========================================
-// 3. MULTI-STAGE SUDO INTRO SCRIPT
-// ==========================================
-const commandText = "sudo ./portfolio.sh";
-const passwordLength = 11;
-
-const typedCmdElement = document.getElementById("typed-cmd");
-const typedPassElement = document.getElementById("typed-pass");
-const sudoContainer = document.getElementById("sudo-container");
-const cursorCmd = document.getElementById("cursor-cmd");
-const cursorPass = document.getElementById("cursor-pass");
-const introHint = document.getElementById("intro-hint");
-const introOverlay = document.getElementById("terminal-intro");
-
-let cmdIndex = 0;
-let passIndex = 0;
-
-function typeCommand() {
-    if (cmdIndex < commandText.length) {
-        typedCmdElement.textContent += commandText.charAt(cmdIndex);
-        cmdIndex++;
-        setTimeout(typeCommand, 65);
-    } else {
-        setTimeout(() => {
-            if (cursorCmd) cursorCmd.classList.add("hidden");
-            if (sudoContainer) sudoContainer.classList.remove("hidden");
-            if (cursorPass) cursorPass.classList.remove("hidden");
-            if (introHint) introHint.classList.add("show");
-            
-            setTimeout(typePassword, 300);
-        }, 200);
-    }
-}
-
-function typePassword() {
-    if (passIndex < passwordLength) {
-        typedPassElement.textContent += "*";
-        passIndex++;
-        const randomDelay = Math.floor(Math.random() * 80) + 50;
-        setTimeout(typePassword, randomDelay);
-    } else {
-        setTimeout(launchSite, 500);
-    }
-}
-
-// Replace your launchSite function with this:
-function launchSite() {
-    if (!introOverlay || introOverlay.classList.contains("slide-up")) return;
-    
-    introOverlay.classList.add("slide-up");
-    document.body.classList.add("site-loaded");
-    
-    
-    const activeSection = document.querySelector('.card-section.active-card');
-    if (activeSection) {
-        activeSection.querySelectorAll('h1, h2, p, li').forEach(el => dehashElement(el));
-    }
-}
-
-
-// ==========================================
-// 4. INTERACTIVE CLI TERMINAL
-// ==========================================
-function initCLI() {
-    const cliInput = document.getElementById("cli-input");
-    const cliOutput = document.getElementById("cli-output");
-
-    if (!cliInput || !cliOutput) return;
-
-    const COMMANDS = {
-        help: `Available commands:
-  <br>
-  <span class="cli-success">help</span>      - Show list of available commands
-  <br>
-  <span class="cli-success">whoami</span>    - Print user identity & profile
-  <br>
-  <span class="cli-success">ls</span>        - List available portfolio sections
-  <br>
-  <span class="cli-success">cat &lt;sec&gt;</span> - Switch tab (about, certs, portfolio, contact)
-  <br>
-  <span class="cli-success">status</span>    - View target certification status
-  <br>
-  <span class="cli-success">matrix</span>    - Toggle terminal color theme
-  <br>
-  <span class="cli-success">clear</span>     - Clear terminal screen history
-  <br>
-  <span class="cli-success">sudo</span>      - Request administrative access`,
-
-        whoami: "Danilo Milašević | IT Student @ JU SMŠ 'Mladost' | Tivat, Montenegro",
-
-        ls: "sections: about  certs  portfolio  contact",
-
-        status: "Current Focus: HTB Academy - Certified Web Exploitation Specialist (CWES)",
-
-        sudo: '<span class="cli-error">Permission denied: danilo is not in the sudoers file. This incident will be reported.</span>'
-    };
-
-    cliInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-            const rawInput = cliInput.value.trim();
-            cliInput.value = "";
-
-            if (!rawInput) return;
-
-            appendOutput(`danilo@tivat:~$ ${rawInput}`, "cli-command-echo");
-
-            const args = rawInput.toLowerCase().split(" ");
-            const cmd = args[0];
-
-            if (cmd === "clear") {
-                cliOutput.innerHTML = "";
-                return;
-            }
-
-            if (cmd === "cat") {
-                const targetTab = args[1];
-                const validTabs = ["about", "certs", "portfolio", "contact"];
-
-                if (validTabs.includes(targetTab)) {
-                    if (switchSection(targetTab)) {
-                        history.pushState(null, null, `#${targetTab}`);
-                        appendOutput(`Switched to section: [${targetTab}]`, "cli-success");
-                    }
-                } else {
-                    appendOutput(`cat: ${targetTab || 'missing argument'}: No such section. Valid sections: about, certs, portfolio, contact`, "cli-error");
-                }
-                return;
-            }
-
-            if (cmd === "matrix") {
-                document.body.classList.toggle("matrix-mode");
-                appendOutput("Matrix green color mode toggled.", "cli-success");
-                return;
-            }
-
-            if (COMMANDS[cmd]) {
-                appendOutput(COMMANDS[cmd], "cli-response");
-            } else {
-                appendOutput(`bash: command not found: ${cmd}. Type 'help' for available commands.`, "cli-error");
-            }
-        }
-    });
-
-    function appendOutput(htmlContent, className) {
-        const line = document.createElement("div");
-        line.className = `cli-line ${className}`;
-        line.innerHTML = htmlContent;
-        cliOutput.appendChild(line);
-        cliOutput.scrollTop = cliOutput.scrollHeight;
-    }
-}
-
-
-// ==========================================
-// 5. DOM INITIALIZATION & EVENT LISTENERS
-// ==========================================
-document.addEventListener("DOMContentLoaded", () => {
-    // Initialize Interactive CLI Terminal
-    initCLI();
-
-    // Attach Click Events to Navigation Links
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('data-target') || this.getAttribute('data-tab') || this.getAttribute('href');
-            if (switchSection(targetId)) {
-                history.pushState(null, null, `#${targetId.replace('#', '')}`);
-            }
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('entered-view');
+            observer.unobserve(entry.target);
         });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.hero-copy, .hero-portrait, .section-heading, .work-card, .badge-card, .training-photo').forEach(element => {
+        observer.observe(element);
+    });
+}
+
+if (intro.open) {
+    intro.addEventListener('close', animateOnEntry, { once: true });
+} else {
+    animateOnEntry();
+}
+
+function updateNavigation() {
+    const hash = location.hash.slice(1) || 'about';
+    const currentSection = hash === 'top' ? 'about' : sections.get(hash);
+    navLinks.forEach(link => {
+        if (link.hash === '#' + currentSection) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
     });
 
-    // Handle initial page load with URL hash (defaults to #about)
-    const initialHash = window.location.hash || '#about';
-    switchSection(initialHash);
+    if (hash === 'terminal') terminal.open = true;
+}
 
-    // Handle browser Back / Forward buttons
-    window.addEventListener('popstate', () => {
-        const currentHash = window.location.hash || '#about';
-        switchSection(currentHash);
-    });
+window.addEventListener('hashchange', updateNavigation);
+updateNavigation();
 
-    // Instant intro overlay bypass handlers
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") launchSite();
-    });
-
-    if (introOverlay) {
-        introOverlay.addEventListener("click", launchSite);
-    }
-
-    // Start auto-typer sequence
-    setTimeout(typeCommand, 300);
+document.querySelector('.terminal-link').addEventListener('click', () => {
+    terminal.open = true;
 });
+
+const replies = new Map([
+    ['help', 'help — List commands\nwhoami — View profile\nls — List sections\ncat <section> — Go to a section\nstatus — View training focus\nboot — Replay the startup intro\nmatrix — Toggle terminal colors\nclear — Clear output\nsudo — Request administrative access'],
+    ['whoami', 'Danilo Milašević | IT Student @ JU SMŠ “Mladost” | Tivat, Montenegro'],
+    ['ls', 'about  certs  portfolio  contact'],
+    ['status', 'Current focus: Hack The Box Academy — Certified Web Exploitation Specialist (CWES)'],
+]);
+
+function appendOutput(message, className) {
+    const line = document.createElement('div');
+    line.className = 'cli-line ' + className;
+    line.textContent = message;
+    output.append(line);
+    output.scrollTop = output.scrollHeight;
+}
+
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    const rawInput = input.value.trim();
+    if (!rawInput) return;
+
+    input.value = '';
+    appendOutput('danilo@tivat:~$ ' + rawInput, 'cli-command');
+
+    const [command, argument] = rawInput.toLowerCase().split(/\s+/);
+    switch (command) {
+        case 'boot':
+            playIntro();
+            break;
+        case 'clear':
+            output.replaceChildren();
+            break;
+        case 'cat': {
+            const section = sections.get(argument);
+            if (!section) {
+                appendOutput('Usage: cat about | certs | portfolio | contact', 'cli-error');
+                break;
+            }
+            appendOutput('Opened ' + argument + '.', 'cli-success');
+            const destination = document.getElementById(section);
+            const heading = destination.querySelector('h1, h2');
+            if (location.hash !== '#' + argument) history.pushState(null, '', '#' + argument);
+            updateNavigation();
+            heading.setAttribute('tabindex', '-1');
+            heading.focus({ preventScroll: true });
+            destination.scrollIntoView();
+            break;
+        }
+        case 'matrix':
+            document.body.classList.toggle('matrix-mode');
+            appendOutput('Terminal color mode toggled.', 'cli-success');
+            break;
+        case 'sudo':
+            appendOutput('Permission denied: danilo is not in the sudoers file.', 'cli-error');
+            break;
+        default:
+            if (replies.has(command)) {
+                appendOutput(replies.get(command), 'cli-response');
+            } else {
+                appendOutput('Command not found: ' + command + '. Type help for available commands.', 'cli-error');
+            }
+    }
+});
+
+window.addEventListener('popstate', updateNavigation);

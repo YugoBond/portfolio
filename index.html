@@ -1,265 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Danilo Milašević, a web and mobile development student and Youth Ambassador in Tivat, Montenegro. Explore his projects, experience and training.">
+    <meta name="theme-color" content="#0c0b0d">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="img/logo1.png" type="image/x-icon">
-    <title>yugo's page</title>
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="icon" href="img/logo1.png" type="image/png">
+    <script src="script.js" defer></script>
+    <title>Danilo Milašević | Portfolio</title>
 </head>
 <body>
-
-    <!-- Fullscreen Terminal Startup Overlay -->
-    <div id="terminal-intro">
-        <div class="intro-content">
-            <pre class="ascii-art intro-ascii">
-                                            :==.      :==:                                          
-                                   :-:     :+##+=.  :=*%%#-      ::                                 
-                                  .+#+=-: :+#####+==+%%%%%%=  :-=+*                                 
-                                  =####%**@++*####%%#%%%@@@=-=+###%-                                
-                          -+===-:=+#####%#@@@+++%%%%%%@@@+++######%+     :-.                        
-                          =%%%%@@+####%%##%%@@@+#%%%%@@++*#######%##--:=+##-                        
-                          -%%%%%@+###%##%%#%%%@@+#%@@@+*##########%@+*#####:                        
-                  .:--:-  +%%%%%@+#########%%%%@@*%@++*##########%#@*######=                        
-                   +###%%#%%%%%%@+#######%#%%%%#@@#+*#########%%%%%@+****#%+=---==.                 
-                   =#######%%%%%@+##########%#%%%%@+*##########%%%%@*%%%%%%%%%%%%#:                 
-                    *++++++##%##@+*###########%%%@@@+##########%%%%@*###%%%%%%%%@+                  
-                   +#@@@@@@%+++*#@++#########%%%%%@@+########%%%%%@*%@@@@@@@@@@@@                  
-              :--=*@@%%##%%@@@@@@@@=++*#####%##%%#%@+######%%#%##@@@@+++++++++++*+.                 
-              -######%#%%%%%%%%%%#@@@@=++*#####%*#%@*####%#%%#%%@@=++*############+=--:             
-               -+###########%#%#%%%%+%@@@+**##%@*##%#####%%%%@@@@++##################+-             
-                =+############%#%%%%@++*@@@+###@+######%%@@%%%@@++##################+-              
-              :+@++*################@@@++*%@###@+##*%#%@%####%++*###############%#%@+               
-           -=+#%@@@=+*################@@+++*#@%@**#*@@@**###***####%####%#%#%%%%@@@++:              
-          .+*%%%%%@@@++*###############%@@+++**##+++@+***+*############%%%%#%%@@@++*#+---           
-            .=+%%%%%@@@++*###########***+**##++=@@@@=+++@%%%#######%%%#%%%%%@@@+++#####+=.          
-              +@%%%%%%@@@+=+++####%%%@@@@@@@@*@@%**@@%@@@@%@@@@@@@%%##*#%@@@@+*#%#*##+=:            
-             -+*#%%%##***@@@@=++++++++++**#%@@@@+==*@==+++***###%@@@@@@@@@%#*###%%%%*=              
-           .=+###****+@@@@%%@@@@@@@@@@@@%%#*++@@@@@@@@*#%%*++++***##+++++++@@@@%%#%%%+              
-          .=%####*++@@@%%%%%%#%###%%#%####*@@@@@+%@+*@@@**#%%%###***######*+++@@@%%%%%++            
-           .:=+#*+@@@%%%%%#%#############@%%%%*+@@@+*+*%@@%##################*++@@@%%%%@*:          
-               +#@@%#%####%##################%#*%%%@##*+*#@@@%%################*+*@@%+==:           
-               #@%######%###############**+@%%#####%###%+++*%@@%%%###############++@=               
-              -+%####################*+++@@%########%##%#%++***@@%%%#%%###########*+-               
-            .=*###################++++#@@@######*##*@%#%##%%**++@@%%%%%%%##%########+:              
-             :----==++*####*++++++=@@@@%###%####*#*+@%#########++@@%%%%%%#%%#########+.             
-                   +@%++++++@@@@@@@@%%##%#%####%*#+@%%%#########*+@@@@@@@@@@@@@#+-----.             
-                  -%@@@@@@@@@%%*@@%%%%%#########*++@#%#%#########+@%*+*+*++++++=                    
-                  +%%%%%%%%#%#%*@%%%#%%##########+@@%%###########*=@%%%#%*#####+.                   
-                 .+@@@@@@%%%%%%+@%%%%%%#########++@%#%%%%#########+@%%%%%#######=                   
-                   -::: -#*****+@%%%%##%######*++@@@%%%%%#########+@%%%%%*=-::--:                   
-                        +%#####+@%%##########*+@@%*@@%%%%##%%#####+@%%%%%=                          
-                        -#####*+@%#%%######*++@@%%#+@@@%%#%#######+@%%%%%-                          
-                        -+=---:=#%#######*++@@@%%#%#*+@@%%########=%+*%%%=                          
-                        ++++++++*######*++@@@%%%%%%#**++@@@%#####+:  :===:                          
-                                :+###+--+@@%%%%%%%#####*+=+=+####=                                  
-                                 -=--    +#%%%+=-:=+####+:  :-=++.                                  
-                                          +##+:    -+##+:    :.                                     
-                                           -:       .--                                             
-            </pre>
-            <div class="intro-line">
-                <span class="prompt">danilo@tivat:~$ </span><span id="typed-cmd"></span><span id="cursor-cmd" class="cursor">█</span>
+    <dialog id="terminal-intro" class="boot-dialog" aria-labelledby="boot-title">
+        <div class="boot-window">
+            <div class="window-bar" id="boot-title"><span class="window-lights" aria-hidden="true"></span> danilo@tivat · startup</div>
+            <div class="boot-content">
+                <div id="boot-logo" aria-hidden="true"></div>
+                <div class="boot-lines" aria-hidden="true">
+                    <p><span class="prompt">danilo@tivat:~$</span> <span id="typed-cmd"></span></p>
+                    <p id="sudo-line" hidden>[sudo] password for danilo: <span id="typed-pass"></span></p>
+                </div>
+                <form method="dialog"><button class="button button-outline" type="submit" autofocus>Skip intro <span aria-hidden="true">↵</span></button></form>
             </div>
-            <div id="sudo-container" class="intro-line hidden">
-                <span class="prompt">[sudo] password for danilo: </span><span id="typed-pass"></span><span id="cursor-pass" class="cursor hidden">█</span>
-            </div>
-            <div id="intro-hint" class="hint">Press [ENTER] or click to skip...</div>
         </div>
-    </div>
-
-    <!-- Header Section -->
-    <header class="page-header">
-        <h1>Welcome to yugo's page</h1>
-        <nav>
-            <ul>
-                <li><a href="#" class="nav-link active" data-target="about">Basic info</a></li>
-                <li><a href="#" class="nav-link" data-target="portfolio">Portfolio</a></li>
-                <li><a href="#" class="nav-link" data-target="certs">Certificates</a></li>
-                <li><a href="#" class="nav-link" data-target="socials">Socials</a></li>
-            </ul>
-        </nav>
+    </dialog>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header id="top" class="site-header">
+        <div class="wrap header-inner">
+            <a class="wordmark" href="#top" aria-label="Danilo Milašević home">
+                <span class="brand-mark" aria-hidden="true">&gt;_</span>
+                <span>danilo<span class="wordmark-at">@</span>tivat</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#portfolio">Work</a>
+                <a href="#certs">Credentials</a>
+                <a href="#socials">Contact</a>
+            </nav>
+            <a class="terminal-link" href="#terminal"><span aria-hidden="true">&gt;_</span> Terminal</a>
+        </div>
     </header>
 
-    <!-- Main Layout Container -->
-<div class="terminal-layout">
-    <main class="main-content">
-        <div class="container">
-
-            <section id="about" class="card-section active-card">
-                <div class="text-content">
-                    <h2>Basic Information</h2>
-                    <p>Hi, my name is <strong>Danilo Milašević</strong>.</p>
-                    <p>I am a student at <strong>JU SMŠ “Mladost”</strong> in <a href="https://www.google.com/maps/search/?api=1&query=Tivat,+Montenegro" target="_blank" rel="noopener noreferrer">Tivat, Montenegro</a>, studying Electrical Engineering for Web and Mobile Application Development.</p>
-                    <p>My main technical interests are web and mobile development, cybersecurity foundations, software testing, databases, Linux and practical technology projects.</p>
-                    <p>I serve as a <strong>Youth Ambassador</strong> for <a href="https://www.omladinskicentartivat.me" target="_blank" rel="noopener noreferrer">Youth Center Tivat</a>, where I co-created their official website and conduct youth interviews and event coverage. I have also earned first-place finishes at two Tivat hackathons.</p>
-                    <p>Outside technology, I volunteer with <strong>Youth Team Tivat</strong> and <strong>NGO Our Action</strong>, participate in local clubs and community events, and enjoy chess, table tennis, music, film and regional youth cooperation.</p>
-                    <p>I like experimenting with new interests, meeting ambitious and open-minded people, and turning ideas into useful local action.</p>
-                    <p><em>A jack of all trades is a master of none, but often times better than a master of one.</em></p>
+    <main id="main-content" class="wrap" tabindex="-1">
+        <section id="about" class="hero" aria-labelledby="intro-title">
+            <div class="hero-copy">
+                <p class="hero-command"><span class="prompt">danilo@tivat:~$</span> whoami</p>
+                <h1 id="intro-title">Danilo<br><span>Milašević</span></h1>
+                <p class="hero-role">Development student &amp; Youth Ambassador</p>
+                <p class="hero-bio">I study web and mobile development at JU SMŠ “Mladost”. I’m interested in cybersecurity, Linux, and building things that help my community.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#portfolio">Explore my work <span aria-hidden="true">↓</span></a>
+                    <a class="button button-outline" href="#socials">Get in touch <span aria-hidden="true">↗</span></a>
                 </div>
-                    <img src="img/1.jpeg" alt="Danilo Milašević profile picture" class="profile-image">
-            </section>
-
-            <section id="portfolio" class="card-section">
-                <div class="text-content">
-                    <h2>Portfolio &amp; Experience</h2>
-                    <ul>
-                        <li><strong>Selected achievements:</strong> First place at Tivat Hackathon 2024 and Tivat Hackathon 2025; fourth place at the 2026 national programming/Web Challenge competition; fifth place at the 2024 national hackathon.</li>
-                        <li><strong>Student projects:</strong> Co-created the official website of <a href="https://www.omladinskicentartivat.me" target="_blank" rel="noopener noreferrer">Youth Center Tivat</a> with student teammates under teacher mentorship.</li>
-                        <li><strong>Work experience:</strong>
-                            <ul>
-                                <li><em>Cinegrand MCF</em> — Cinema operator / projectionist (November 2025 — May 2026): screening verification, audio control, file and format checks, and projection-booth maintenance.</li>
-                                <li><em>MonteMood</em> — Operations support (April 2025 — December 2025): incoming requests, quality control, communication and daily workflow support.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Volunteering and community work:</strong> Active volunteer with Youth Team Tivat and NGO Our Action; contributed to community activities, humanitarian initiatives, playground and school improvement, book donations, races and local solidarity actions.</li>
-                        <li><strong>Events:</strong> Volunteer with Wind Fest, Split Marathon, Boka Marathon and IFF Porto Montenegro. Organised an inter-school volleyball match between SMŠ “Mladost” and KnightsBridge.</li>
-                        <li><strong>Technical competencies:</strong> C, C++, HTML, CSS, JavaScript, PHP, Java, Kotlin, MySQL, WordPress, Linux, Microsoft Office, software testing, technical troubleshooting and basic cybersecurity.</li>
-                    </ul>
+                <div class="hero-signature">
+                    <pre class="ascii-logo" aria-hidden="true">                                  :==.      :==:
+                         :-:     :+##+=.  :=*%%#-      ::
+                        .+#+=-: :+#####+==+%%%%%%=  :-=+*
+                        =####%**@++*####%%#%%%@@@=-=+###%-
+                -+===-:=+#####%#@@@+++%%%%%%@@@+++######%+     :-.
+                =%%%%@@+####%%##%%@@@+#%%%%@@++*#######%##--:=+##-
+                -%%%%%@+###%##%%#%%%@@+#%@@@+*##########%@+*#####:
+        .:--:-  +%%%%%@+#########%%%%@@*%@++*##########%#@*######=
+         +###%%#%%%%%%@+#######%#%%%%#@@#+*#########%%%%%@+****#%+=---==.
+         =#######%%%%%@+##########%#%%%%@+*##########%%%%@*%%%%%%%%%%%%#:
+          *++++++##%##@+*###########%%%@@@+##########%%%%@*###%%%%%%%%@+
+         +#@@@@@@%+++*#@++#########%%%%%@@+########%%%%%@*%@@@@@@@@@@@@
+    :--=*@@%%##%%@@@@@@@@=++*#####%##%%#%@+######%%#%##@@@@+++++++++++*+.
+    -######%#%%%%%%%%%%#@@@@=++*#####%*#%@*####%#%%#%%@@=++*############+=--:
+     -+###########%#%#%%%%+%@@@+**##%@*##%#####%%%%@@@@++##################+-
+      =+############%#%%%%@++*@@@+###@+######%%@@%%%@@++##################+-
+    :+@++*################@@@++*%@###@+##*%#%@%####%++*###############%#%@+
+ -=+#%@@@=+*################@@+++*#@%@**#*@@@**###***####%####%#%#%%%%@@@++:
+.+*%%%%%@@@++*###############%@@+++**##+++@+***+*############%%%%#%%@@@++*#+---
+  .=+%%%%%@@@++*###########***+**##++=@@@@=+++@%%%#######%%%#%%%%%@@@+++#####+=.
+    +@%%%%%%@@@+=+++####%%%@@@@@@@@*@@%**@@%@@@@%@@@@@@@%%##*#%@@@@+*#%#*##+=:
+   -+*#%%%##***@@@@=++++++++++**#%@@@@+==*@==+++***###%@@@@@@@@@%#*###%%%%*=
+ .=+###****+@@@@%%@@@@@@@@@@@@%%#*++@@@@@@@@*#%%*++++***##+++++++@@@@%%#%%%+
+.=%####*++@@@%%%%%%#%###%%#%####*@@@@@+%@+*@@@**#%%%###***######*+++@@@%%%%%++
+ .:=+#*+@@@%%%%%#%#############@%%%%*+@@@+*+*%@@%##################*++@@@%%%%@*:
+     +#@@%#%####%##################%#*%%%@##*+*#@@@%%################*+*@@%+==:
+     #@%######%###############**+@%%#####%###%+++*%@@%%%###############++@=
+    -+%####################*+++@@%########%##%#%++***@@%%%#%%###########*+-
+  .=*###################++++#@@@######*##*@%#%##%%**++@@%%%%%%%##%########+:
+   :----==++*####*++++++=@@@@%###%####*#*+@%#########++@@%%%%%%#%%#########+.
+         +@%++++++@@@@@@@@%%##%#%####%*#+@%%%#########*+@@@@@@@@@@@@@#+-----.
+        -%@@@@@@@@@%%*@@%%%%%#########*++@#%#%#########+@%*+*+*++++++=
+        +%%%%%%%%#%#%*@%%%#%%##########+@@%%###########*=@%%%#%*#####+.
+       .+@@@@@@%%%%%%+@%%%%%%#########++@%#%%%%#########+@%%%%%#######=
+         -::: -#*****+@%%%%##%######*++@@@%%%%%#########+@%%%%%*=-::--:
+              +%#####+@%%##########*+@@%*@@%%%%##%%#####+@%%%%%=
+              -#####*+@%#%%######*++@@%%#+@@@%%#%#######+@%%%%%-
+              -+=---:=#%#######*++@@@%%#%#*+@@%%########=%+*%%%=
+              ++++++++*######*++@@@%%%%%%#**++@@@%#####+:  :===:
+                      :+###+--+@@%%%%%%%#####*+=+=+####=
+                       -=--    +#%%%+=-:=+####+:  :-=++.
+                                +##+:    -+##+:    :.
+                                 -:       .--</pre>
+                    <p class="eyebrow location">Tivat, Montenegro</p>
                 </div>
-                <img src="img/ferro.jpg" alt="Hackathon award event photo" class="profile-image">
-            </section>
-
-            <section id="certs" class="card-section">
-                    <div class="text-content">
-                        <h2>Certificates & Courses</h2>
-                        <ul class="cert-list">
-                            <li>
-                                <span class="logo-group">
-                                    <img src="img/logate.png" alt="Logate Institute logo" class="cert-logo">
-                                </span>
-                                Web Programming (HTML, CSS, JS)
-                            </li>
-                            <li>
-                                <span class="logo-group">
-                                    <img src="img/eccouncil.png" alt="EC-Council logo" class="cert-logo">
-                                    <img src="img/coursera.png" alt="Coursera logo" class="cert-logo sub-logo">
-                                </span>
-                                Ethical Hacking Essentials (EHE)
-                            </li>
-                            <li>
-                                <span class="logo-group">
-                                    <img src="img/google.webp" alt="Google logo" class="cert-logo">
-                                    <img src="img/coursera.png" alt="Coursera logo" class="cert-logo sub-logo">
-                                </span>
-                                <img src="img/badge.png" alt="Certificate badge" class="cert-logo badge">
-                            </li>
-                            <li>
-                                <span class="logo-group">
-                                    <img src="img/meta.png" alt="Meta logo" class="cert-logo">
-                                    <img src="img/coursera.png" alt="Coursera logo" class="cert-logo sub-logo">
-                                </span>
-                                Meta Android Developer: 3/9 courses completed
-                            </li>
-                            <li>
-                                <span class="logo-group">
-                                    <img src="img/htb.png" alt="HTB Academy logo" class="cert-logo">
-                                </span>
-                                CJCA pathway completed, CWES in progress
-                            </li>
-                            <li>
-                                <span class="logo-group">
-                                    <img src="img/outliers.jpg" alt="Outlier AI logo" class="cert-logo">
-                                </span>
-                                AI Mode ON
-                            </li>
-                            <li>
-                                <strong>Conferences & Summits Attended:</strong>
-                                <div class="event-badge-grid">
-                                    <span class="logo-group" title="AWIGA"><img src="img/awiga.png" alt="AWIGA logo" class="cert-logo"></span>
-                                    <span class="logo-group" title="Infintech"><img src="img/infintech.png" alt="Infintech logo" class="cert-logo"></span>
-                                    <span class="logo-group" title="3D-IN"><img src="img/3dsoba.png" alt="3D-IN logo" class="cert-logo"></span>
-                                    <span class="logo-group" title="AFS"><img src="img/afs.svg" alt="AFS logo" class="cert-logo"></span>
-                                    <span class="logo-group" title="Business Beat"><img src="img/bsnsbeat.png" alt="Business Beat logo" class="cert-logo"></span>
-                                    <span class="logo-group" title="CIM Forum"><img src="img/cim.png" alt="CIM Forum logo" class="cert-logo"></span>
-                                    <span class="logo-group" title="GC Montenegro"><img src="img/gamechanger.svg" alt="GameChanger logo" class="cert-logo"></span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </section>
-
-
-            <section id="socials" class="card-section">
-                <div class="text-content">
-                    <h2>Socials &amp; Contact</h2>
-                    <div class="social-links">
-                        <a href="https://linktr.ee/yugo.me" target="_blank" rel="noopener noreferrer" aria-label="Linktree">
-                            <iconify-icon icon="simple-icons:linktree" class="social-icon"></iconify-icon>
-                        </a>
-                        <a href="https://www.linkedin.com/in/danilo-milasevic" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <iconify-icon icon="simple-icons:linkedin" class="social-icon"></iconify-icon>
-                        </a>
-                        <a href="mailto:danilo.milasevic.business@gmail.com" aria-label="Email">
-                            <iconify-icon icon="simple-icons:gmail" class="social-icon"></iconify-icon>
-                        </a>
-                        <a href="https://wa.me/38268109804" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                            <iconify-icon icon="simple-icons:whatsapp" class="social-icon"></iconify-icon>
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Interactive CLI Box -->
-        <div class="cli-container">
-            <div id="cli-output" class="cli-output"></div>
-            <div class="cli-input-line">
-                <span class="prompt">danilo@tivat:~$</span>
-                <input type="text" id="cli-input" placeholder="Type 'help'..." autocomplete="off" spellcheck="false" autofocus>
             </div>
-        </div>
+            <figure class="hero-portrait">
+                <div class="window-bar" aria-hidden="true"><span class="window-lights"></span> danilo-speaking.jpg</div>
+                <img src="img/danilo-speaking.jpg" alt="Danilo Milašević speaking into a handheld microphone" width="960" height="1440" fetchpriority="high">
+                <figcaption>Danilo Milašević</figcaption>
+            </figure>
+        </section>
+
+        <section id="portfolio" class="section" aria-labelledby="work-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Portfolio</p>
+                    <h2 id="work-title">Selected work<span>.</span></h2>
+                </div>
+                <p>Projects, competitions, and community work in Tivat.</p>
+            </div>
+            <div class="work-grid">
+                <article class="work-card">
+                    <figure class="work-photo">
+                        <img src="img/ferro.jpg" alt="Danilo and a teammate holding their first-place awards at Tivat Inovira" width="1824" height="1024" loading="lazy" decoding="async">
+                    </figure>
+                    <div class="work-copy">
+                        <p class="eyebrow">Competitions</p>
+                        <h3>Tivat Hackathons</h3>
+                        <p>First place at Tivat Inovira in 2024 and 2025, fourth at the 2026 National Web Challenge, and fifth at the 2024 Safe Hack competition.</p>
+                    </div>
+                </article>
+                <article class="work-card">
+                    <figure class="work-photo">
+                        <img src="img/youth-center-tivat.jpg" alt="Danilo and a colleague behind two laptops displaying the Youth Center Tivat website" width="1200" height="675" loading="lazy" decoding="async">
+                    </figure>
+                    <div class="work-copy">
+                        <p class="eyebrow">Web development &amp; community</p>
+                        <h3>Youth Center Tivat</h3>
+                        <p>I co-created the center’s official website with classmates and a teacher mentor. As a Youth Ambassador, I also interview young people and cover local events.</p>
+                        <a class="text-link" href="https://www.omladinskicentartivat.me" target="_blank" rel="noopener noreferrer">Visit the Youth Center site <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="experience-grid">
+                <div>
+                    <h3>Work experience</h3>
+                    <dl class="experience-list">
+                        <div>
+                            <dt>Cinegrand MCF <span>Cinema operator / projectionist</span></dt>
+                            <dd><span class="date">Nov 2025 – May 2026</span>Screening verification, audio control, file and format checks, and projection-booth maintenance.</dd>
+                        </div>
+                        <div>
+                            <dt>MonteMood <span>Operations support</span></dt>
+                            <dd><span class="date">Apr 2025 – Dec 2025</span>Handled incoming requests, quality checks, communication, and daily operations.</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="community">
+                    <h3>Community &amp; interests</h3>
+                    <p>I volunteer with Youth Team Tivat and NGO Our Action on projects that include book donations, school and playground improvements, and local events.</p>
+                    <p>I’ve volunteered at Wind Fest, Split Marathon, Boka Marathon, and IFF Porto Montenegro, and organised a volleyball match between SMŠ “Mladost” and KnightsBridge. Outside of work, I enjoy chess, table tennis, music, film, and regional youth cooperation.</p>
+                </div>
+            </div>
+
+            <div class="skills">
+                <h3>Technical skills</h3>
+                <ul class="tag-list" role="list">
+                    <li>C &amp; C++</li><li>HTML, CSS &amp; JavaScript</li><li>PHP</li><li>Java &amp; Kotlin</li><li>MySQL</li><li>WordPress</li><li>Linux</li><li>Microsoft Office</li><li>Software testing</li><li>Technical troubleshooting</li><li>Cybersecurity foundations</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="certs" class="section" aria-labelledby="credentials-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Training</p>
+                    <h2 id="credentials-title">Credentials<span>.</span></h2>
+                </div>
+                <p>Courses, badges, and learning in progress.</p>
+            </div>
+            <div class="badge-grid">
+                <article class="badge-card">
+                    <img src="img/aws-cloud-essentials.png" alt="AWS Knowledge Cloud Essentials Trained badge" width="240" height="240" loading="lazy" decoding="async">
+                    <div>
+                        <p class="eyebrow">Amazon Web Services</p>
+                        <h3>AWS Cloud Essentials</h3>
+                        <p>AWS Knowledge training badge</p>
+                    </div>
+                </article>
+                <article class="badge-card">
+                    <img src="img/badge.png" alt="Google Cybersecurity Certificate of Completion badge" width="512" height="512" loading="lazy" decoding="async">
+                    <div>
+                        <p class="eyebrow">Google · Coursera</p>
+                        <h3>Google Cybersecurity Certificate</h3>
+                        <p>Certificate of completion</p>
+                    </div>
+                </article>
+            </div>
+            <div class="training-grid">
+                <ul class="course-list" role="list">
+                    <li><img src="img/logate.png" alt="" loading="lazy"><div><strong>Web Programming</strong><span>Logate Institute · HTML, CSS, JavaScript</span></div></li>
+                    <li><img src="img/eccouncil.png" alt="" loading="lazy"><div><strong>Ethical Hacking Essentials</strong><span>EC-Council · Coursera</span></div></li>
+                    <li><img src="img/meta.png" alt="" loading="lazy"><div><strong>Meta Android Developer</strong><span>Meta · Coursera · 3 of 9 courses completed</span></div></li>
+                    <li><img src="img/htb.png" alt="" loading="lazy"><div><strong>Hack The Box Academy</strong><span>CJCA pathway completed · CWES in progress</span></div></li>
+                    <li><img src="img/outliers.jpg" alt="" loading="lazy"><div><strong>AI Mode ON</strong><span>Outlier AI</span></div></li>
+                </ul>
+                <figure class="training-photo">
+                    <img src="img/logate-anniversary.jpg" alt="Danilo standing beside the illuminated 20 Years sign at Logate’s anniversary" width="1200" height="801" loading="lazy" decoding="async">
+                    <figcaption>Logate’s 20th anniversary</figcaption>
+                </figure>
+            </div>
+            <div class="conferences">
+                <h3>Conferences &amp; summits</h3>
+                <ul class="tag-list" role="list">
+                    <li>AWIGA</li><li>Infintech</li><li>3D-IN</li><li>AFS</li><li>Business Beat</li><li>CIM Forum</li><li>GameChanger Montenegro</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="socials" class="section contact" aria-labelledby="contact">
+            <div>
+                <p class="eyebrow">Contact</p>
+                <h2 id="contact">Let’s connect<span>.</span></h2>
+            </div>
+            <div class="contact-links">
+                <a href="mailto:danilo.milasevic.business@gmail.com">Email <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/in/danilo-milasevic" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="https://linktr.ee/yugo.me" target="_blank" rel="noopener noreferrer">Linktree <span aria-hidden="true">↗</span></a>
+                <a href="https://wa.me/38268109804" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <details id="terminal" class="terminal">
+            <summary><span aria-hidden="true">&gt;_</span> Interactive terminal</summary>
+            <div class="terminal-body">
+                <p>Type <code>help</code> for available commands.</p>
+                <div id="cli-output" role="log" aria-label="Terminal output"></div>
+                <form id="cli-form">
+                    <label for="cli-input"><span aria-hidden="true">danilo@tivat:~$</span><span class="sr-only">Terminal command</span></label>
+                    <input id="cli-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help">
+                    <button type="submit">Run</button>
+                </form>
+            </div>
+        </details>
     </main>
 
-        <aside class="ascii-sidebar">
-            <pre class="ascii-art">
-                                            :==.      :==:                                          
-                                   :-:     :+##+=.  :=*%%#-      ::                                 
-                                  .+#+=-: :+#####+==+%%%%%%=  :-=+*                                 
-                                  =####%**@++*####%%#%%%@@@=-=+###%-                                
-                          -+===-:=+#####%#@@@+++%%%%%%@@@+++######%+     :-.                        
-                          =%%%%@@+####%%##%%@@@+#%%%%@@++*#######%##--:=+##-                        
-                          -%%%%%@+###%##%%#%%%@@+#%@@@+*##########%@+*#####:                        
-                  .:--:-  +%%%%%@+#########%%%%@@*%@++*##########%#@*######=                        
-                   +###%%#%%%%%%@+#######%#%%%%#@@#+*#########%%%%%@+****#%+=---==.                 
-                   =#######%%%%%@+##########%#%%%%@+*##########%%%%@*%%%%%%%%%%%%#:                 
-                    *++++++##%##@+*###########%%%@@@+##########%%%%@*###%%%%%%%%@+                  
-                   +#@@@@@@%+++*#@++#########%%%%%@@+########%%%%%@*%@@@@@@@@@@@@                  
-              :--=*@@%%##%%@@@@@@@@=++*#####%##%%#%@+######%%#%##@@@@+++++++++++*+.                 
-              -######%#%%%%%%%%%%#@@@@=++*#####%*#%@*####%#%%#%%@@=++*############+=--:             
-               -+###########%#%#%%%%+%@@@+**##%@*##%#####%%%%@@@@++##################+-             
-                =+############%#%%%%@++*@@@+###@+######%%@@%%%@@++##################+-              
-              :+@++*################@@@++*%@###@+##*%#%@%####%++*###############%#%@+               
-           -=+#%@@@=+*################@@+++*#@%@**#*@@@**###***####%####%#%#%%%%@@@++:              
-          .+*%%%%%@@@++*###############%@@+++**##+++@+***+*############%%%%#%%@@@++*#+---           
-            .=+%%%%%@@@++*###########***+**##++=@@@@=+++@%%%#######%%%#%%%%%@@@+++#####+=.          
-              +@%%%%%%@@@+=+++####%%%@@@@@@@@*@@%**@@%@@@@%@@@@@@@%%##*#%@@@@+*#%#*##+=:            
-             -+*#%%%##***@@@@=++++++++++**#%@@@@+==*@==+++***###%@@@@@@@@@%#*###%%%%*=              
-           .=+###****+@@@@%%@@@@@@@@@@@@%%#*++@@@@@@@@*#%%*++++***##+++++++@@@@%%#%%%+              
-          .=%####*++@@@%%%%%%#%###%%#%####*@@@@@+%@+*@@@**#%%%###***######*+++@@@%%%%%++            
-           .:=+#*+@@@%%%%%#%#############@%%%%*+@@@+*+*%@@%##################*++@@@%%%%@*:          
-               +#@@%#%####%##################%#*%%%@##*+*#@@@%%################*+*@@%+==:           
-               #@%######%###############**+@%%#####%###%+++*%@@%%%###############++@=               
-              -+%####################*+++@@%########%##%#%++***@@%%%#%%###########*+-               
-            .=*###################++++#@@@######*##*@%#%##%%**++@@%%%%%%%##%########+:              
-             :----==++*####*++++++=@@@@%###%####*#*+@%#########++@@%%%%%%#%%#########+.             
-                   +@%++++++@@@@@@@@%%##%#%####%*#+@%%%#########*+@@@@@@@@@@@@@#+-----.             
-                  -%@@@@@@@@@%%*@@%%%%%#########*++@#%#%#########+@%*+*+*++++++=                    
-                  +%%%%%%%%#%#%*@%%%#%%##########+@@%%###########*=@%%%#%*#####+.                   
-                 .+@@@@@@%%%%%%+@%%%%%%#########++@%#%%%%#########+@%%%%%#######=                   
-                   -::: -#*****+@%%%%##%######*++@@@%%%%%#########+@%%%%%*=-::--:                   
-                        +%#####+@%%##########*+@@%*@@%%%%##%%#####+@%%%%%=                          
-                        -#####*+@%#%%######*++@@%%#+@@@%%#%#######+@%%%%%-                          
-                        -+=---:=#%#######*++@@@%%#%#*+@@%%########=%+*%%%=                          
-                        ++++++++*######*++@@@%%%%%%#**++@@@%#####+:  :===:                          
-                                :+###+--+@@%%%%%%%#####*+=+=+####=                                  
-                                 -=--    +#%%%+=-:=+####+:  :-=++.                                  
-                                          +##+:    -+##+:    :.                                     
-                                           -:       .--                                             
-            </pre>
-        </aside>
-    </div>
-
-    <script src="script.js"></script>
+    <footer class="wrap footer">
+        <span>Danilo Milašević · Tivat, Montenegro</span>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
 </body>
 </html>
